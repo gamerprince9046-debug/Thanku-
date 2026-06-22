@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>for @your.prince ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Poppins;
+background:linear-gradient(145deg,#050507,#120a12,#25131d);
+}
+
+body::before{
+content:"";
+position:absolute;
+width:900px;
+height:900px;
+background:radial-gradient(circle,rgba(255,120,180,.16),transparent);
+filter:blur(120px);
+}
+
+.wrap{
+position:relative;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* ENVELOPE */
+.envelope{
+position:absolute;
+width:300px;
+height:190px;
+cursor:pointer;
+z-index:10;
+transition:2s;
+}
+
+.base{
+position:absolute;
+inset:0;
+border-radius:20px;
+background:linear-gradient(145deg,#5d2c44,#29131d);
+}
+
+.flap{
+position:absolute;
+inset:0;
+clip-path:polygon(0 0,100% 0,50% 72%);
+background:linear-gradient(145deg,#814b66,#4d2438);
+transform-origin:top;
+transition:1.6s;
+}
+
+.note{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:13px;
+letter-spacing:5px;
+color:#ffd5e2;
+font-family:Cormorant Garamond;
+animation:pulse 2.5s infinite;
+}
+
+/* CARD */
+.card{
+width:330px;
+padding:48px 28px;
+border-radius:38px;
+
+background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+backdrop-filter:blur(28px);
+
+border:1px solid rgba(255,255,255,.14);
+box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 25px rgba(255,180,220,.08);
+
+text-align:center;
+
+opacity:0;
+transform:translateY(120px) scale(.75);
+transition:2.2s;
+
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:-60px;
+background:radial-gradient(circle,rgba(255,140,190,.15),transparent 60%);
+filter:blur(40px);
+z-index:0;
+}
+
+.card *{
+position:relative;
+z-index:1;
+}
+
+/* OPEN */
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .envelope{
+opacity:0;
+transform:translateY(-240px);
+}
+
+.open .card{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+/* TEXT */
+.emoji{font-size:32px;animation:float 4s infinite;}
+
+.title{
+font-family:Great Vibes;
+font-size:60px;
+color:#ffe7ef;
+margin-top:8px;
+}
+
+.line{
+width:140px;
+height:1px;
+margin:16px auto;
+background:linear-gradient(90deg,transparent,#ffbfd6,transparent);
+}
+
+.quote{
+margin-top:20px;
+line-height:1.9;
+font-family:Cormorant Garamond;
+font-size:22px;
+color:#ffd5e2;
+}
+
+.sign{
+margin-top:20px;
+font-family:Great Vibes;
+font-size:28px;
+color:#ffbfd5;
+}
+
+.final{
+margin-top:12px;
+font-size:14px;
+color:#ffe6ef;
+}
+
+.date{
+margin-top:12px;
+font-size:12px;
+letter-spacing:6px;
+color:#ffcddd;
+}
+
+.footer{
+margin-top:14px;
+font-size:10px;
+letter-spacing:5px;
+color:#999;
+}
+
+/* ANIMATIONS */
+@keyframes pulse{
+50%{transform:scale(1.05);opacity:.7;}
+}
+
+@keyframes float{
+50%{transform:translateY(-8px);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap" id="box">
+
+<div class="envelope" onclick="openCard()">
+
+<div class="base"></div>
+<div class="flap"></div>
+
+<div class="note">OPEN THIS ♡</div>
+
+</div>
+
+<div class="card">
+
+<div class="emoji">🌙 ❤️ ✨</div>
+
+<div class="title">Thank You</div>
+
+<div class="line"></div>
+
+<div class="quote">
+
+Not every person becomes
+a memory worth keeping…
+
+<br><br>
+
+but you became a chapter
+I'll always be grateful for.
+
+<br><br>
+
+Thank you for being part
+of my story and making it
+more beautiful ❤️
+
+</div>
+
+<div class="sign">
+with love,<br>
+— @your.prince ♡
+</div>
+
+<div class="final">
+Some stories never really end… they stay forever ❤️
+</div>
+
+<div class="date">
+24 • 06 • 2026 ♡
+</div>
+
+<div class="footer">
+•prince`
+</div>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function openCard(){
+
+document.getElementById("box").classList.add("open");
+
+const music = document.getElementById("bgMusic");
+
+music.volume = 2.0;
+
+music.play().catch(()=>{});
+
+}
+
+</script>
+
+</body>
+</html>
